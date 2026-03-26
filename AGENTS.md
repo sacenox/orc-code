@@ -99,23 +99,26 @@ Bun workspace monorepo. The core CLI and each agent plugin are separate packages
 ```
 orc-code/
 ├── packages/
-│   ├── orc-core/             # CLI entrypoint, session management, UI, SQLite
+│   ├── orc-core/             # Core library: agent discovery, session DB, plugin registry
 │   │   ├── src/
-│   │   └── package.json      # name: "orc-code", bin: { "orc": ... }
+│   │   └── package.json      # name: "orc-code"
+│   ├── orc-cli/              # CLI interface: entrypoint, prompt, display
+│   │   ├── src/
+│   │   └── package.json      # name: "@orc-code/cli", bin: { "orc": ... }
 │   ├── plugin-claude/        # Claude Code agent plugin
 │   │   ├── src/
 │   │   └── package.json      # name: "@orc-code/plugin-claude"
 │   ├── plugin-codex/         # Codex agent plugin
 │   │   ├── src/
 │   │   └── package.json      # name: "@orc-code/plugin-codex"
-│   └── types/                # Shared types (AgentPlugin, AgentEvent, AgentProcess)
+│   └── types/                # Shared types (AgentPlugin, AgentEvent, AgentProcess) and helpers
 │       ├── src/
 │       └── package.json      # name: "@orc-code/types"
 ├── package.json              # workspaces: ["packages/*"]
 └── biome.json
 ```
 
-`@orc-code/types` is the plugin contract as a standalone package — third-party plugin authors depend on it and nothing else. The core `orc` package depends on the builtin plugins and wires everything together. Bun workspaces handle linking and resolution across packages.
+`@orc-code/types` is the plugin contract as a standalone package — third-party plugin authors depend on it and nothing else. `orc-code` (core) is a headless library that owns agent discovery, session persistence, and plugin registration — it has no terminal I/O. `@orc-code/cli` is the terminal interface that imports the core and provides the interactive UX. This separation allows other UIs (TUI, web, editor extensions) to build on the same core. Bun workspaces handle linking and resolution across packages.
 
 ## UX/UI
 
