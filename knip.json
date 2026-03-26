@@ -1,8 +1,4 @@
 {
 	"$schema": "https://unpkg.com/knip@6/schema.json",
-	"workspaces": {
-		"packages/orc-core": {
-			"ignoreDependencies": ["@orc-code/types", "@orc-code/plugin-claude"]
-		}
-	}
+	"workspaces": {}
 }
