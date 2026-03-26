@@ -1,0 +1,27 @@
+{
+	"name": "orc-code-monorepo",
+	"private": true,
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"check": "biome check .",
+		"check:fix": "biome check --write .",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"typecheck": "bun run --filter '*' typecheck",
+		"knip": "knip-bun",
+		"jscpd": "jscpd --pattern 'packages/*/src/**/*.ts'",
+		"lint": "bun run format:check && bun run check && bun run typecheck && bun run knip && bun run jscpd",
+		"prepare": "lefthook install"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"@evilmartians/lefthook": "^2.1.4",
+		"@trivago/prettier-plugin-sort-imports": "^6.0.2",
+		"jscpd": "^4.0.8",
+		"knip": "^6.0.6",
+		"prettier": "^3.8.1",
+		"typescript": "^5.8.2"
+	}
+}

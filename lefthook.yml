@@ -1,0 +1,17 @@
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: "*.{ts,tsx,js,jsx,json,jsonc,md,yml,yaml}"
+      run: bunx prettier --check {staged_files}
+    biome:
+      glob: "*.{ts,tsx,js,jsx,json,jsonc}"
+      run: bunx biome check --staged --no-errors-on-unmatched {staged_files}
+    typecheck:
+      glob: "*.{ts,tsx}"
+      run: bun run typecheck
+    knip:
+      run: bunx knip-bun
+    jscpd:
+      glob: "*.{ts,tsx}"
+      run: bunx jscpd --pattern "packages/*/src/**/*.ts" --threshold 5
