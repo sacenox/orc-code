@@ -14,12 +14,24 @@
         "typescript": "^5.8.2",
       },
     },
-    "packages/orc-core": {
-      "name": "orc-code",
+    "packages/orc-cli": {
+      "name": "@orc-code/cli",
       "version": "0.0.1",
       "bin": {
         "orc": "src/cli.ts",
       },
+      "dependencies": {
+        "@orc-code/types": "workspace:*",
+        "orc-code": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.2.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "packages/orc-core": {
+      "name": "orc-code",
+      "version": "0.0.1",
       "dependencies": {
         "@orc-code/plugin-claude": "workspace:*",
         "@orc-code/plugin-codex": "workspace:*",
@@ -133,6 +145,8 @@
     "@nodelib/fs.stat": ["@nodelib/fs.stat@2.0.5", "", {}, "sha512-RkhPPp2zrqDAQA/2jNhnztcPAlv64XdhIp7a7454A5ovI7Bukxgt7MX7udwAu3zg1DcpPU0rz3VV1SeaqvY4+A=="],
 
     "@nodelib/fs.walk": ["@nodelib/fs.walk@1.2.8", "", { "dependencies": { "@nodelib/fs.scandir": "2.1.5", "fastq": "^1.6.0" } }, "sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg=="],
+
+    "@orc-code/cli": ["@orc-code/cli@workspace:packages/orc-cli"],
 
     "@orc-code/plugin-claude": ["@orc-code/plugin-claude@workspace:packages/plugin-claude"],
 

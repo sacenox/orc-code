@@ -16,6 +16,7 @@ export function spawnAgentProcess(
 ): AgentProcess {
 	const child = Bun.spawn([command, ...args], {
 		cwd: cwd ?? process.cwd(),
+		stdin: "ignore",
 		stdout: "pipe",
 		stderr: "pipe",
 	});
@@ -68,6 +69,7 @@ export function spawnAgentProcess(
 export async function checkCommand(command: string): Promise<boolean> {
 	try {
 		const proc = Bun.spawn(["which", command], {
+			stdin: "ignore",
 			stdout: "ignore",
 			stderr: "ignore",
 		});

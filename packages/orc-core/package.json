@@ -2,11 +2,10 @@
 	"name": "orc-code",
 	"version": "0.0.1",
 	"type": "module",
-	"bin": {
-		"orc": "src/cli.ts"
+	"exports": {
+		".": "./src/index.ts"
 	},
 	"scripts": {
-		"dev": "bun run src/cli.ts",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {

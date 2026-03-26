@@ -1,0 +1,20 @@
+{
+	"name": "@orc-code/cli",
+	"version": "0.0.1",
+	"type": "module",
+	"bin": {
+		"orc": "src/cli.ts"
+	},
+	"scripts": {
+		"dev": "bun run src/cli.ts",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"orc-code": "workspace:*",
+		"@orc-code/types": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.2.0",
+		"typescript": "^5.8.2"
+	}
+}
