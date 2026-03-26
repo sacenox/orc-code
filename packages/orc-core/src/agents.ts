@@ -1,8 +1,9 @@
 import claude from "@orc-code/plugin-claude";
+import codex from "@orc-code/plugin-codex";
 import type { AgentPlugin } from "@orc-code/types";
 import { upsertAgent } from "./db.js";
 
-const builtinPlugins: AgentPlugin[] = [claude];
+const builtinPlugins: AgentPlugin[] = [claude, codex];
 
 export async function discoverAgents(): Promise<AgentPlugin[]> {
 	const available: AgentPlugin[] = [];

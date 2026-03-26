@@ -53,3 +53,6 @@ export interface AgentPlugin {
 	/** Sends a follow-up prompt to an existing session */
 	resumeSession(sessionId: string, prompt: string, opts?: AgentSessionOpts): AgentProcess;
 }
+
+export { checkCommand, spawnAgentProcess } from "./helpers.js";
+export type { LineParseFn, SessionIdExtractFn } from "./helpers.js";

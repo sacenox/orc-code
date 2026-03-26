@@ -22,6 +22,7 @@
       },
       "dependencies": {
         "@orc-code/plugin-claude": "workspace:*",
+        "@orc-code/plugin-codex": "workspace:*",
         "@orc-code/types": "workspace:*",
       },
       "devDependencies": {
@@ -31,6 +32,17 @@
     },
     "packages/plugin-claude": {
       "name": "@orc-code/plugin-claude",
+      "version": "0.0.1",
+      "dependencies": {
+        "@orc-code/types": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.2.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "packages/plugin-codex": {
+      "name": "@orc-code/plugin-codex",
       "version": "0.0.1",
       "dependencies": {
         "@orc-code/types": "workspace:*",
@@ -123,6 +135,8 @@
     "@nodelib/fs.walk": ["@nodelib/fs.walk@1.2.8", "", { "dependencies": { "@nodelib/fs.scandir": "2.1.5", "fastq": "^1.6.0" } }, "sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg=="],
 
     "@orc-code/plugin-claude": ["@orc-code/plugin-claude@workspace:packages/plugin-claude"],
+
+    "@orc-code/plugin-codex": ["@orc-code/plugin-codex@workspace:packages/plugin-codex"],
 
     "@orc-code/types": ["@orc-code/types@workspace:packages/types"],
 

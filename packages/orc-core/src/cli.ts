@@ -8,29 +8,33 @@ import { printBanner, printEvent } from "./display.js";
 function parseArgs(argv: string[]): {
 	resume?: string;
 	prompt?: string;
+	agent?: string;
 } {
 	const args = argv.slice(2);
 	let resume: string | undefined;
 	let prompt: string | undefined;
+	let agent: string | undefined;
 
 	for (let i = 0; i < args.length; i++) {
 		const arg = args[i];
 		if ((arg === "-r" || arg === "--resume") && i + 1 < args.length) {
 			resume = args[++i];
+		} else if ((arg === "-a" || arg === "--agent") && i + 1 < args.length) {
+			agent = args[++i];
 		} else if (!prompt && !arg.startsWith("-")) {
 			prompt = arg;
 		}
 	}
 
-	return { resume, prompt };
+	return { resume, prompt, agent };
 }
 
 async function main(): Promise<void> {
-	const { resume, prompt } = parseArgs(process.argv);
+	const { resume, prompt, agent: agentName } = parseArgs(process.argv);
 
 	if (!prompt) {
 		console.error("Usage: orc <prompt>");
-		console.error("       orc -r <session-id> <prompt>");
+		console.error("       orc -a <agent> -r <session-id> <prompt>");
 		process.exit(1);
 	}
 
@@ -40,7 +44,13 @@ async function main(): Promise<void> {
 		process.exit(1);
 	}
 
-	const agent = agents[0];
+	const agent = agentName ? agents.find((a) => a.name === agentName) : agents[0];
+	if (!agent) {
+		console.error(
+			`Agent "${agentName}" not found. Available: ${agents.map((a) => a.name).join(", ")}`,
+		);
+		process.exit(1);
+	}
 	printBanner(agent.name);
 
 	const orcSessionId = randomUUID();
